@@ -1,4 +1,32 @@
 import re
+import pandas as pd
+from sentence_transformers import SentenceTransformer, util
+
+# Semantic model
+model = SentenceTransformer("all-MiniLM-L6-v2")
+
+# Load existing IT ticket database
+TICKETS_PATH = "../data/tickets.csv"
+tickets = pd.read_csv(TICKETS_PATH)
+
+# The incident descriptions are stored in the Ticket column
+text_column = "Ticket"
+
+# Remove empty values
+ticket_examples = (
+    tickets[text_column]
+    .dropna()
+    .astype(str)
+    .tolist()
+)
+
+# Create embeddings from the real IT tickets
+TICKET_EMBEDDINGS = model.encode(
+    ticket_examples,
+    convert_to_tensor=True,
+    normalize_embeddings=True
+)
+
 
 def validate_input(user_query):
 
@@ -24,5 +52,28 @@ def validate_input(user_query):
     # Rule 5: Minimum two words
     if len(user_query.split()) < 2:
         return False, "Please enter a more descriptive incident."
+
+    # Rule 6: Semantic IT relevance
+    query_embedding = model.encode(
+        user_query,
+        convert_to_tensor=True,
+        normalize_embeddings=True
+    )
+
+    similarities = util.cos_sim(
+        query_embedding,
+        TICKET_EMBEDDINGS
+    )[0]
+
+    best_score = float(similarities.max())
+
+    print(f"IT relevance score: {best_score:.3f}")
+
+    # Reject unrelated input
+    if best_score < 0.40:
+        return False, (
+            "This input appears to be unrelated to IT support. "
+            "Please describe an IT or technical issue."
+        )
 
     return True, user_query
