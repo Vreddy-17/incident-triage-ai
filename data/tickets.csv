@@ -1,9 +1,0 @@
-Ticket,Priority,Category,Resolution
-Login failed after deployment,P1,Authentication,Restart Authentication Service
-Database timeout,P1,Database,Increase DB Connections
-API returning 500,P2,Backend,Restart API Gateway
-Email service stopped,P3,Email,Restart Mail Server
-Application is slow,P3,Performance,Clear Cache and Restart Application
-Disk space full,P2,Infrastructure,Delete logs and extend storage
-Memory usage high,P2,Infrastructure,Restart application and monitor memory
-Payment gateway failed,P1,Payments,Check payment service and restart gateway
