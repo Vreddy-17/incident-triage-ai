@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/vikasreddy/Desktop/incident-triage-ai/ml/mlruns/278621677977277573/38e8b21d082b418d9019a882bd276649/artifacts
+end_time: 1787074518025
+entry_point_name: ''
+experiment_id: '278621677977277573'
+lifecycle_stage: active
+run_id: 38e8b21d082b418d9019a882bd276649
+run_name: classy-squid-92
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1787074516512
+status: 3
+tags: []
+user_id: vikasreddy

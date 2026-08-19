@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/vikasreddy/Desktop/incident-triage-ai/ml/mlruns/278621677977277573/89cdc93377bb4c15a0c3fcdbafbc3592/artifacts
+end_time: 1787069979894
+entry_point_name: ''
+experiment_id: '278621677977277573'
+lifecycle_stage: active
+run_id: 89cdc93377bb4c15a0c3fcdbafbc3592
+run_name: upbeat-donkey-931
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1787069979874
+status: 3
+tags: []
+user_id: vikasreddy

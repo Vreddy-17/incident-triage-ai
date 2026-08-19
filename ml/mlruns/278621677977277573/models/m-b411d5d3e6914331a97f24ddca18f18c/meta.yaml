@@ -1,0 +1,10 @@
+artifact_location: file:///Users/vikasreddy/Desktop/incident-triage-ai/ml/mlruns/278621677977277573/models/m-b411d5d3e6914331a97f24ddca18f18c/artifacts
+creation_timestamp: 1787071638406
+experiment_id: '278621677977277573'
+last_updated_timestamp: 1787071639964
+model_id: m-b411d5d3e6914331a97f24ddca18f18c
+model_type: null
+name: priority_model
+source_run_id: 4d25005b45184c5a9682200c0fcdc8d4
+status: 2
+status_message: null
