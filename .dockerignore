@@ -1,0 +1,11 @@
+.venv
+.git
+.github
+.dvc
+.dvc_storage
+__pycache__
+*.pyc
+*.pyo
+*.log
+.DS_Store
+frontend/node_modules

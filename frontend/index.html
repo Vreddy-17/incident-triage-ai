@@ -1,34 +1,72 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>AI Incident Triage Assistant</title>
 
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-<div class="container">
+    <div class="container">
 
-    <h1>🤖 AI Incident Triage Assistant</h1>
+        <h1>🤖 AI Incident Triage Assistant</h1>
 
-    <p>Describe the issue you're facing</p>
+        <p>Describe the issue you're facing</p>
 
-    <textarea
-        id="issue"
-        placeholder="Example: Database timeout after deployment..."
-    ></textarea>
+        <!-- IMPORTANT: textarea closes here -->
+        <textarea
+            id="issue"
+            placeholder="Example: Database timeout after deployment..."
+        ></textarea>
 
-    <button onclick="searchIncident()">
-        Analyze Incident
-    </button>
+        <button onclick="searchIncident()">
+            Analyze Incident
+        </button>
 
-    <div id="result"></div>
+        <!-- Analysis result -->
+        <div id="result"></div>
 
-</div>
+        <!-- Metrics -->
+        <h2>📊 Incident Metrics</h2>
 
-<script src="script.js"></script>
+        <div class="metrics">
+
+            <div class="metric-card">
+                <h3>P1 Incidents</h3>
+                <p id="p1-count">0</p>
+            </div>
+
+            <div class="metric-card">
+                <h3>P2 Incidents</h3>
+                <p id="p2-count">0</p>
+            </div>
+
+            <div class="metric-card">
+                <h3>P3 Incidents</h3>
+                <p id="p3-count">0</p>
+            </div>
+
+        </div>
+
+        <h2>Incident Priority History</h2>
+
+        <div class="chart-container">
+            <canvas id="incidentChart"></canvas>
+        </div>
+
+    </div>
+
+    <!-- Load Chart.js FIRST -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Load our JavaScript AFTER HTML -->
+    <script src="script.js"></script>
 
 </body>
+
 </html>
